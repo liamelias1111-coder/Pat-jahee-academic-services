@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAT-JAHEE Academic Services</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family: Arial, sans-serif; line-height:1.6; background:#f5f5f5; overflow-x:hidden; }
+
+/* Header */
+header {
+    position: fixed; top:0; left:0; width:100%;
+    background: rgba(0,0,0,0.85);
+    z-index:1000; display:flex; justify-content: space-between; align-items: center; padding:10px 20px;
+}
+header .logo { color:white; font-size:1.2rem; font-weight:bold; cursor:pointer; display:flex; align-items:center; gap:5px; }
+header .menu-icon { font-size:1.5rem; color:white; cursor:pointer; display:none; }
+
+/* Desktop Nav */
+nav.desktop { display:flex; gap:20px; }
+nav.desktop a { color:white; text-decoration:none; font-weight:bold; padding:10px 15px; }
+nav.desktop a:hover { background:#4a90e2; border-radius:5px; }
+
+/* Mobile Nav */
+nav.mobile {
+    display:none; flex-direction:column;
+    background: rgba(0,0,0,0.95);
+    position:absolute; top:60px; right:20px;
+    border-radius:8px; overflow:hidden;
+}
+nav.mobile a { padding:15px; border-bottom:1px solid #444; color:white; text-decoration:none; font-weight:bold; }
+nav.mobile a:last-child { border-bottom:none; }
+nav.mobile a:hover { background:#4a90e2; }
+
+/* Sections */
+section { padding:100px 20px; max-width:900px; margin:auto; display:none; }
+section.active { display:block; }
+h2 { text-align:center; margin-bottom:40px; color:#333; }
+
+/* Home Shapes */
+#shapes { position:relative; height:150px; margin-top:40px; }
+.shape { position:absolute; width:30px; height:30px; border-radius:50%; opacity:0.7; animation: float 6s infinite ease-in-out; }
+@keyframes float { 0% {transform: translateY(0) rotate(0deg);} 50% {transform: translateY(-40px) rotate(180deg);} 100% {transform: translateY(0) rotate(360deg);} }
+
+/* Service Cards */
+.cards { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+.card { background:#fff; padding:20px; border-radius:12px; width:300px; box-shadow:0 4px 12px rgba(0,0,0,0.1); cursor:pointer; transition:0.3s; display:flex; flex-direction:column; align-items:center; gap:10px; }
+.card:hover { transform: translateY(-5px); box-shadow:0 8px 16px rgba(0,0,0,0.2); }
+.card h3 { margin-top:10px; text-align:center; }
+.card p { color:#555; text-align:center; }
+.card i { font-size:50px; }
+
+/* Icon Colors */
+.fa-graduation-cap { color:#54a0ff; }
+.fa-book { color:#1dd1a1; }
+.fa-file-lines { color:#ff6b6b; }
+.fa-file-pen { color:#feca57; }
+.fa-id-badge { color:#00d2d3; }
+.fa-pencil-ruler { color:#ee5253; }
+
+/* Description Box */
+.description-box { margin-top:10px; padding:15px; background:#e8f0fe; border-left:5px solid #4a90e2; border-radius:8px; display:none; width:100%; text-align:center; }
+
+/* Pictures Section */
+.gallery { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; }
+.gallery-item { background:#fff; width:150px; height:150px; border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.1); position:relative; transition:0.3s; text-align:center; padding:10px; }
+.gallery-item:hover { transform: translateY(-5px); box-shadow:0 8px 16px rgba(0,0,0,0.2); }
+.gallery-item i { font-size:40px; margin-bottom:10px; }
+.gallery-item span { font-weight:bold; }
+
+/* Form */
+form { background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); max-width:600px; margin:auto; display:flex; flex-direction:column; gap:15px; }
+form input, form select, form textarea { padding:12px; border:1px solid #ccc; border-radius:5px; width:100%; }
+form button { width:auto; align-self:flex-start; padding:12px 20px; border:none; background:#4a90e2; color:white; border-radius:5px; cursor:pointer; transition:0.3s; }
+form button:hover { background:#357ab8; }
+
+/* Footer / Contact */
+footer { background:#333; color:white; text-align:center; padding:40px 20px; }
+footer a { color:#4a90e2; text-decoration:none; }
+footer a:hover { text-decoration:underline; }
+
+/* Responsive */
+@media(max-width:900px){ 
+    .cards, .gallery { flex-direction:column; align-items:center; }
+    header .menu-icon { display:block; }
+    nav.desktop { display:none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo" onclick="showSection('home')">
+        <i class="fa-solid fa-graduation-cap"></i> PAT-JAHEE Academic Services
+    </div>
+    <i class="fa-solid fa-bars menu-icon" onclick="toggleMenu()"></i>
+    <nav class="desktop">
+        <a href="#" onclick="showSection('home')">Home</a>
+        <a href="#" onclick="showSection('services')">Services</a>
+        <a href="#" onclick="showSection('pictures')">Pictures</a>
+        <a href="#" onclick="showSection('order')">Orders</a>
+        <a href="#" onclick="showSection('contact')">Contact</a>
+    </nav>
+    <nav class="mobile" id="mobileMenu">
+        <a href="#" onclick="showSection('home'); toggleMenu()">Home</a>
+        <a href="#" onclick="showSection('services'); toggleMenu()">Services</a>
+        <a href="#" onclick="showSection('pictures'); toggleMenu()">Pictures</a>
+        <a href="#" onclick="showSection('order'); toggleMenu()">Orders</a>
+        <a href="#" onclick="showSection('contact'); toggleMenu()">Contact</a>
+    </nav>
+</header>
+
+<!-- Home -->
+<section id="home" class="active">
+    <h2>Welcome to PAT-JAHEE Academic Services</h2>
+    <p style="text-align:center; color:#555;">Professional academic support including tutoring, assignment writing, research proposals, CV services, financial accounting, business mathematics, economics, microeconomics, and graphic designing assistance.</p>
+    <div id="shapes"></div>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <h2>Our Services</h2>
+    <div class="cards">
+        <div class="card" onclick="showDescription(this)">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h3>University/College Bursary Application Assistant</h3>
+            <p>We assist with bursary applications for:</p>
+            <ul style="text-align:left; margin-left:20px;">
+                <li>Rockview University</li>
+                <li>Spring Valley College Of Health Sciences, Business & Technology</li>
+            </ul>
+            <div class="description-box">Fee Range: K50 – K200</div>
+        </div>
+        <div class="card" onclick="showDescription(this)">
+            <i class="fa-solid fa-book"></i>
+            <h3>Tutoring: Courses</h3>
+            <p>Financial Accounting, Business Mathematics, Economics, Microeconomics, etc.</p>
+            <div class="description-box">Fee Range: K50 – K150 per session</div>
+        </div>
+        <div class="card" onclick="showDescription(this)">
+            <i class="fa-solid fa-file-lines"></i>
+            <h3>Assignment Writing: Courses</h3>
+            <p>Financial Accounting, Business Mathematics, Economics, Microeconomics, etc.</p>
+            <div class="description-box">Fee Range: K50 – K150 per assignment</div>
+        </div>
+        <div class="card" onclick="showDescription(this)">
+            <i class="fa-solid fa-file-pen"></i>
+            <h3>Research Proposal Writing</h3>
+            <p>Writing full proposals, chapter by chapter.</p>
+            <div class="description-box">Fee Range: K100 – K300 per chapter. Full proposal discounts available.</div>
+        </div>
+        <div class="card" onclick="showDescription(this)">
+            <i class="fa-solid fa-id-badge"></i>
+            <h3>CV Writing</h3>
+            <p>Professional CV creation to help you land interviews.</p>
+            <div class="description-box">Fee Range: K50 – K100 per CV</div>
+        </div>
+        <div class="card" onclick="showDescription(this)">
+            <i class="fa-solid fa-pencil-ruler"></i>
+            <h3>Graphic Designing</h3>
+            <p>Create professional graphics, logos, and visual content.</p>
+            <div class="description-box">Fee Range: K50 – K300 per design/project</div>
+        </div>
+    </div>
+</section>
+
+<!-- Pictures -->
+<section id="pictures">
+    <h2>Our Services in Pictures</h2>
+    <div class="gallery">
+        <div class="gallery-item" onclick="showSection('services')"><i class="fa-solid fa-graduation-cap" style="color:#54a0ff;"></i><span>University Bursary</span></div>
+        <div class="gallery-item" onclick="showSection('services')"><i class="fa-solid fa-book" style="color:#1dd1a1;"></i><span>Tutoring</span></div>
+        <div class="gallery-item" onclick="showSection('services')"><i class="fa-solid fa-file-lines" style="color:#ff6b6b;"></i><span>Assignment Writing</span></div>
+        <div class="gallery-item" onclick="showSection('services')"><i class="fa-solid fa-file-pen" style="color:#feca57;"></i><span>Research Proposal</span></div>
+        <div class="gallery-item" onclick="showSection('services')"><i class="fa-solid fa-id-badge" style="color:#00d2d3;"></i><span>CV Writing</span></div>
+        <div class="gallery-item" onclick="showSection('services')"><i class="fa-solid fa-pencil-ruler" style="color:#ee5253;"></i><span>Graphic Designing</span></div>
+    </div>
+</section>
+
+<!-- Orders -->
+<section id="order">
+    <h2>Place Your Order</h2>
+    <form action="https://formspree.io/f/your_form_id" method="POST">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <select name="service" required>
+            <option value="">Select Service</option>
+            <option>University/College Bursary Application Assistant</option>
+            <option>Tutoring: Courses</option>
+            <option>Assignment Writing: Courses</option>
+            <option>Research Proposal Writing</option>
+            <option>CV Writing</option>
+            <option>Graphic Designing</option>
+        </select>
+        <textarea name="details" placeholder="Provide details..." rows="5" required></textarea>
+        <button type="submit">Submit Order</button>
+    </form>
+    <p style="text-align:center; color:#555; margin-top:10px;">You will receive a confirmation email once you submit your order.</p>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>WhatsApp: <a href="https://wa.me/260761018880">+260761018880</a></p>
+    <p>WhatsApp Channel: <a href="https://whatsapp.com/channel/0029Vb6sefw6mYPW0wQud73E">Join</a></p>
+    <p>Facebook: <a href="https://facebook.com/PatJahee">Pat Jahee</a></p>
+    <p>Email: <a href="mailto:liamelias1111@gmail.com">liamelias1111@gmail.com</a></p>
+</section>
+
+<footer>
+    <p>&copy; 2025 PAT-JAHEE Academic Services</p>
+</footer>
+
+<script>
+function showSection(id){
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({top:60, behavior:'smooth'});
+}
+
+function toggleMenu(){
+    const menu=document.getElementById('mobileMenu');
+    menu.style.display=menu.style.display==='flex'?'none':'flex';
+}
+
+function showDescription(card){
+    const box = card.querySelector('.description-box');
+    if(box.style.display==='block'){ box.style.display='none'; }
+    else{ document.querySelectorAll('.description-box').forEach(b=>b.style.display='none'); box.style.display='block'; }
+}
+
+// Moving shapes
+const shapesContainer=document.getElementById('shapes');
+const colors=['#ff6b6b','#1dd1a1','#ff9f43','#576574','#54a0ff','#f368e0','#00d2d3','#10ac84','#ee5253'];
+for(let i=0;i<15;i++){
+    const div=document.createElement('div');
+    div.className='shape';
+    div.style.background=colors[Math.floor(Math.random()*colors.length)];
+    div.style.left=Math.random()*100+'%';
+    div.style.animationDuration=3+Math.random()*3+'s';
+    div.style.width=20+Math.random()*20+'px';
+    div.style.height=20+Math.random()*20+'px';
+    shapesContainer.appendChild(div);
+}
+</script>
+
+</body>
+</html>
